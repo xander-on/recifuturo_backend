@@ -1,0 +1,13 @@
+using FluentValidation;
+
+namespace Api.Modules.Recyclers.Application.Features.UpdateRecycler;
+
+public class UpdateRecyclerValidator : AbstractValidator<UpdateRecyclerCommand>
+{
+    public UpdateRecyclerValidator()
+    {
+        RuleFor(x => x.Recycler.Name)
+            .MaximumLength(150).WithMessage("El nombre debe tener máximo 150 caracteres")
+            .When(x => x.Recycler.Name is not null);
+    }
+}
