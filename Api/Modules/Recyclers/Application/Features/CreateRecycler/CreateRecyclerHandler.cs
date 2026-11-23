@@ -20,7 +20,12 @@ public class CreateRecyclerHandler(IRecyclerRepository repository)
         if (await repository.NameExistsAsync(cleanName, null, ct))
             throw new ConflictException($"El reciclador '{cleanName}' ya existe.");
 
-        var recycler = Recycler.Create(request.Ci, request.Name, request.Gender);
+        var recycler = Recycler.Create(
+            request.Ci,
+            request.Name,
+            request.Gender
+        );
+
         await repository.AddAsync(recycler, ct);
 
         return new CreateRecyclerResponse(

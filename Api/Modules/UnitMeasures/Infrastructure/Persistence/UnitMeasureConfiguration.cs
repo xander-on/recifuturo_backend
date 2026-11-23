@@ -8,16 +8,16 @@ public class UnitMeasureConfiguration : IEntityTypeConfiguration<UnitMeasure>
 {
     public void Configure(EntityTypeBuilder<UnitMeasure> entity)
     {
-        entity.ToTable("UnitMeasures");
-
         entity.HasKey(u => u.Id);
+        entity.HasQueryFilter(u => !u.IsDeleted);
 
         entity.Property(u => u.Name)
             .IsRequired()
             .HasMaxLength(100);
 
         entity.HasIndex(u => u.Name)
-            .IsUnique();
+            .IsUnique()
+            .HasFilter("is_deleted = 0");
 
         entity.Property(u => u.Abbreviation)
             .HasMaxLength(10)

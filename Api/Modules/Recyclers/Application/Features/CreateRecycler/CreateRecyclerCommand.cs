@@ -5,7 +5,12 @@ using MediatR;
 
 namespace Api.Modules.Recyclers.Application.Features.CreateRecycler;
 
-public record CreateRecyclerRequest(string? Ci, string Name, Gender Gender);
+public record CreateRecyclerRequest(
+    string? Ci,
+    string Name,
+    Gender Gender
+);
+
 
 public record CreateRecyclerCommand(CreateRecyclerRequest Recycler)
     : IRequest<CreateRecyclerResponse>;

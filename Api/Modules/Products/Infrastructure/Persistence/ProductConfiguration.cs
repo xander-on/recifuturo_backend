@@ -8,16 +8,16 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
 {
     public void Configure(EntityTypeBuilder<Product> entity)
     {
-        entity.ToTable("Products");
-
         entity.HasKey(p => p.Id);
+        entity.HasQueryFilter(p => !p.IsDeleted);
 
         entity.Property(p => p.Name)
             .IsRequired()
             .HasMaxLength(150);
 
         entity.HasIndex(p => p.Name)
-            .IsUnique();
+            .IsUnique()
+            .HasFilter("is_deleted = 0");
 
         entity.HasMany(p => p.Prices)
             .WithOne()

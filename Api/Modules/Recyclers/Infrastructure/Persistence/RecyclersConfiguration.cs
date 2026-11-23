@@ -6,10 +6,11 @@ namespace Api.Modules.Recyclers.Infrastructure.Persistence;
 
 public class RecyclersConfiguration : IEntityTypeConfiguration<Recycler>
 {
-    public void Configure(EntityTypeBuilder<Recycler> entity)
+    public void Configure(EntityTypeBuilder<Recycler> builder)
     {
-        entity.HasKey(r => r.Id);
-        entity.Property(r => r.Name).IsRequired().HasMaxLength(100);
-        entity.Property(r => r.Gender).IsRequired();
+        builder.HasKey(r => r.Id);
+        builder.HasQueryFilter(r => !r.IsDeleted);
+        builder.Property(r => r.Name).IsRequired().HasMaxLength(100);
+        builder.Property(r => r.Gender).IsRequired();
     }
 }

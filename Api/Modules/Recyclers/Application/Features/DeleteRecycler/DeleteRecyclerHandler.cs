@@ -16,7 +16,7 @@ public class DeleteRecyclerHandler(IRecyclerRepository repository)
         var recycler = await repository.GetByIdAsync(command.Id, ct)
             ?? throw new KeyNotFoundException($"Reciclador con ID {command.Id} no encontrado.");
 
-        if (!recycler.IsActive)
+        if (recycler.IsDeleted)
             throw new BadRequestException($"Reciclador con ID {command.Id} ya ha sido eliminado.");
 
         await repository.DeleteAsync(recycler, ct);

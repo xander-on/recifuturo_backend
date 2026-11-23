@@ -5,7 +5,8 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Api.Modules.Shared.Infrastructure.Repositories;
 
-public class Repository<T>(AppDbContext context) : IRepository<T> where T : Base
+public class Repository<T>(AppDbContext context) 
+: IRepository<T> where T : Base
 {
     protected readonly AppDbContext _context = context;
 
@@ -33,7 +34,7 @@ public class Repository<T>(AppDbContext context) : IRepository<T> where T : Base
 
     public async Task<T> DeleteAsync(T entity, CancellationToken ct)
     {
-        entity.Deactivate();
+        entity.Delete();
         await _context.SaveChangesAsync(ct);
         return entity;
     }

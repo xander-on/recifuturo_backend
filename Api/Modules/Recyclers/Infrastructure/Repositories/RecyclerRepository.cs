@@ -16,7 +16,7 @@ public class RecyclerRepository(AppDbContext context) : IRecyclerRepository
         => await context.Recyclers.AnyAsync(x => x.Ci == ci && x.Id != excludeId, ct);
 
     public async Task<Recycler?> GetByIdAsync(Guid id, CancellationToken ct)
-        => await context.Recyclers.FindAsync([id], ct);
+        => await context.Recyclers.FirstOrDefaultAsync(x => x.Id == id, ct);
 
     public async Task<Recycler> AddAsync(Recycler recycler, CancellationToken ct)
     {
@@ -34,7 +34,7 @@ public class RecyclerRepository(AppDbContext context) : IRecyclerRepository
 
     public async Task<Recycler> DeleteAsync(Recycler recycler, CancellationToken ct)
     {
-        recycler.Deactivate();
+        recycler.Delete();
         await context.SaveChangesAsync(ct);
         return recycler;
     }

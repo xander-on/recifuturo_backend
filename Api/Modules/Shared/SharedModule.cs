@@ -17,7 +17,11 @@ public static class SharedModule
     {
         var connectionString = configuration.GetConnectionString("SqlServer");
 
-        services.AddDbContext<AppDbContext>(opt => opt.UseSqlServer(connectionString));
+        services.AddDbContext<AppDbContext>(
+            opt => opt
+                .UseSqlServer(connectionString)
+                .UseSnakeCaseNamingConvention()
+        );
         services.AddMediatR(cfg => cfg.RegisterServicesFromAssembly(typeof(SharedModule).Assembly));
         services.AddValidatorsFromAssembly(typeof(SharedModule).Assembly);
         services.AddTransient(typeof(IPipelineBehavior<,>), typeof(ValidationBehavior<,>));

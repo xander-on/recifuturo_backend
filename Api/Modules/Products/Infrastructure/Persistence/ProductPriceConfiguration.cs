@@ -8,9 +8,8 @@ public class ProductPriceConfiguration : IEntityTypeConfiguration<ProductPrice>
 {
     public void Configure(EntityTypeBuilder<ProductPrice> entity)
     {
-        entity.ToTable("ProductPrices");
-
         entity.HasKey(p => p.Id);
+        entity.HasQueryFilter(p => !p.IsDeleted);
 
         entity.Property(p => p.ValueA).HasPrecision(18, 4);
         entity.Property(p => p.ValueB).HasPrecision(18, 4);
