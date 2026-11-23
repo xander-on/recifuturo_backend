@@ -1,5 +1,4 @@
 using Api.Modules.Products.Application.Contracts;
-using Api.Modules.Products.Application.Dtos;
 using Api.Modules.Products.Domain;
 using Api.Modules.Shared.Infrastructure.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -21,9 +20,9 @@ public class ProductRepository(AppDbContext context) : IProductRepository
         return product;
     }
 
-    public async Task<(List<ProductResponse> Data, int Total)> GetPagedAsync(
+    public async Task<(List<Product> Data, int Total)> GetPagedAsync(
         int page,
-        int pageSize,
+        int size,
         CancellationToken ct
     )
     {
@@ -35,21 +34,8 @@ public class ProductRepository(AppDbContext context) : IProductRepository
         var total = await query.CountAsync(ct);
 
         var data = await query
-            .Skip((page - 1) * pageSize)
-            .Take(pageSize)
-            .Select(p => new ProductResponse(
-                p.Id,
-                p.Name,
-                p.Prices.Select(pp => new ProductPriceResponse(
-                    pp.ValueA,
-                    pp.ValueB,
-                    pp.ValueC,
-                    pp.ValueD,
-                    pp.UnitMeasureId
-                )).ToList(),
-                p.Status.ToString(),
-                p.Status == ProductStatus.Active
-            ))
+            .Skip((page - 1) * size)
+            .Take(size)
             .ToListAsync(ct);
 
         return (data, total);

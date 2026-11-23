@@ -38,4 +38,5 @@ public class Repository<T>(AppDbContext context)
         await _context.SaveChangesAsync(ct);
         return entity;
     }
+
 }

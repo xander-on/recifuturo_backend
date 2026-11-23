@@ -23,4 +23,19 @@ public class UnitMeasureRepository(AppDbContext context) : IUnitMeasureRepositor
             .AsNoTracking()
             .Select(u => new UnitMeasureResponse(u.Id, u.Name, u.IsActive, u.Abbreviation))
             .ToListAsync(ct);
+            
+
+    public async Task<List<UnitMeasure>> GetByIdsAsync(
+        IReadOnlyCollection<Guid> ids,
+        CancellationToken ct
+    )
+    {
+        if (ids.Count == 0) return [];
+
+        return await context.UnitMeasures
+            .AsNoTracking()
+            .Where(u => ids.Contains(u.Id))
+            .ToListAsync(ct);
+    }
+
 }

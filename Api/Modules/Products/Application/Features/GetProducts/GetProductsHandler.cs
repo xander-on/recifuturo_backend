@@ -13,12 +13,21 @@ public class GetProductsHandler(IProductRepository repository)
     )
     {
         var request = query.Request;
-        var (data, total) = await repository.GetPagedAsync(request.Page, request.PageSize, ct);
+        
+        var (products, total) = await repository.GetPagedAsync(
+            request.Page,
+            request.Size,
+            ct
+        );
+
+        var data = products
+            .Select(product => product.ToResponse())
+            .ToList();
 
         return new GetProductsResponse(
             data,
             request.Page,
-            request.PageSize,
+            request.Size,
             total
         );
     }

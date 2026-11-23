@@ -1,26 +1,26 @@
+using Api.Modules.Products.Domain;
+
 namespace Api.Modules.Products.Application.Dtos;
 
 public record CreateProductResponse(Guid Id);
 
-public record ProductPriceResponse(
-    decimal? ValueA,
-    decimal? ValueB,
-    decimal? ValueC,
-    decimal? ValueD,
-    Guid UnitMeasureId
-);
 
 public record ProductResponse(
     Guid Id,
     string Name,
-    List<ProductPriceResponse> Prices,
-    string Status,
-    bool IsActive
+    bool IsActive,
+    List<ProductPriceResponse> Prices
 );
 
-public record GetProductsResponse(
-    List<ProductResponse> Data,
-    int Page,
-    int PageSize,
-    int Total
-);
+
+public static class ProductMapper
+{
+
+    public static ProductResponse ToResponse(this Product product)
+        => new(
+            product.Id,
+            product.Name,
+            product.IsActive,
+            product.Prices.Select(p => p.ToResponse()).ToList()
+        );
+}

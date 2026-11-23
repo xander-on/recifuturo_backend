@@ -9,7 +9,7 @@ public class GetProductsValidator : AbstractValidator<GetProductsQuery>
         RuleFor(x => x.Request.Page)
             .GreaterThan(0).WithMessage("La página debe ser mayor a 0");
 
-        RuleFor(x => x.Request.PageSize)
+        RuleFor(x => x.Request.Size)
             .GreaterThan(0).WithMessage("El tamaño de página debe ser mayor a 0")
             .LessThanOrEqualTo(100).WithMessage("El tamaño de página no puede ser mayor a 100");
     }
