@@ -20,7 +20,8 @@ public class ProductPrice : Base
         decimal? a,
         decimal? b,
         decimal? c,
-        decimal? d)
+        decimal? d
+    )
     {
         Id = Guid.NewGuid();
         ProductId = productId;
@@ -47,19 +48,6 @@ public class ProductPrice : Base
         return new ProductPrice(productId, unitMeasureId, a, b, c, d);
     }
 
-    public static ProductPrice CreateTransient(
-        Guid productId,
-        Guid unitMeasureId,
-        decimal? a,
-        decimal? b,
-        decimal? c,
-        decimal? d
-    )
-    {
-        var price = Create(productId, unitMeasureId, a, b, c, d);
-        price.Id = Guid.Empty;
-        return price;
-    }
 
     public void Update(
         Guid? unitMeasureId,

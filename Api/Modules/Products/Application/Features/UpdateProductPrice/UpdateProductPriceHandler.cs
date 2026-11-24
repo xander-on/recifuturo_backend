@@ -4,17 +4,24 @@ using MediatR;
 
 namespace Api.Modules.Products.Application.Features.UpdateProductPrice;
 
-public class UpdateProductPriceHandler(IProductRepository repository)
-    : IRequestHandler<UpdateProductPriceCommand, Guid>
+public class UpdateProductPriceHandler(
+    IProductRepository productRepository,
+    IProductPriceRepository priceRepository
+) : IRequestHandler<UpdateProductPriceCommand, Guid>
 {
     public async Task<Guid> Handle(
         UpdateProductPriceCommand command,
         CancellationToken ct
     )
     {
-        var product = await repository.GetByIdAsync(command.ProductId, ct)
+        var price = await priceRepository.GetPriceByIdAsync(command.PriceId, ct)
             ?? throw new KeyNotFoundException(
-                $"Producto con ID {command.ProductId} no encontrado."
+                $"Precio con ID {command.PriceId} no encontrado."
+            );
+
+        var product = await productRepository.GetByIdAsync(price.ProductId, ct)
+            ?? throw new KeyNotFoundException(
+                $"Producto con ID {price.ProductId} no encontrado."
             );
 
         product.UpdatePrice(
@@ -26,7 +33,7 @@ public class UpdateProductPriceHandler(IProductRepository repository)
             command.Price.ValueD
         );
 
-        await repository.UpdateAsync(product, ct);
+        await productRepository.UpdateAsync(product, ct);
 
         return command.PriceId;
     }

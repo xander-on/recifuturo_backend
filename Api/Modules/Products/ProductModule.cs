@@ -17,6 +17,7 @@ public static class ProductModule
     )
     {
         services.AddScoped<IProductRepository, ProductRepository>();
+        services.AddScoped<IProductPriceRepository, ProductPriceRepository>();
 
         services.AddHttpClient<IUnitMeasureProvider, HttpUnitMeasureProvider>(client =>
         {
