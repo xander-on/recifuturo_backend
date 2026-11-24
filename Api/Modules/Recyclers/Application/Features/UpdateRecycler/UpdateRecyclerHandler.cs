@@ -26,13 +26,14 @@ public class UpdateRecyclerHandler(IRecyclerRepository repository)
             await repository.CiExistsAsync(request.Ci, command.Id, ct))
             throw new ConflictException($"La CI '{request.Ci}' ya está en uso.");
 
-        recycler.Update(request.Ci, request.Name, request.Gender);
+        recycler.Update(request.Ci, request.Name, request.Alias, request.Gender);
         await repository.UpdateAsync(recycler, ct);
 
         return new UpdateRecyclerResponse(
             recycler.Id,
             recycler.Ci,
             recycler.Name,
+            recycler.Alias,
             recycler.Gender
         );
     }

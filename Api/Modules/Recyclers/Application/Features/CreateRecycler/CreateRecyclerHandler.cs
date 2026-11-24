@@ -23,6 +23,7 @@ public class CreateRecyclerHandler(IRecyclerRepository repository)
         var recycler = Recycler.Create(
             request.Ci,
             request.Name,
+            request.Alias,
             request.Gender
         );
 
@@ -32,6 +33,7 @@ public class CreateRecyclerHandler(IRecyclerRepository repository)
             recycler.Id,
             recycler.Ci,
             recycler.Name,
+            recycler.Alias,
             recycler.Gender
         );
     }

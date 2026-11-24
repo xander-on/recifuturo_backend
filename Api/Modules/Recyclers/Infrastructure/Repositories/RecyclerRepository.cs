@@ -42,6 +42,12 @@ public class RecyclerRepository(AppDbContext context) : IRecyclerRepository
     public async Task<List<RecyclerResponse>> GetAllAsync(CancellationToken ct)
         => await context.Recyclers
             .AsNoTracking()
-            .Select(r => new RecyclerResponse(r.Id, r.Ci, r.Name, r.Gender))
+            .Select(r => new RecyclerResponse(
+                r.Id,
+                r.Ci,
+                r.Name,
+                r.Alias,
+                r.Gender
+            ))
             .ToListAsync(ct);
 }

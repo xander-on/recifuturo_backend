@@ -4,7 +4,7 @@ using MediatR;
 
 namespace Api.Modules.Recyclers.Application.Features.UpdateRecycler;
 
-public record UpdateRecyclerRequest(string? Ci, string? Name, Gender? Gender);
+public record UpdateRecyclerRequest(string? Ci, string? Name, string? Alias, Gender? Gender);
 
 public record UpdateRecyclerCommand(Guid Id, UpdateRecyclerRequest Recycler)
     : IRequest<UpdateRecyclerResponse>;

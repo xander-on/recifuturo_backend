@@ -132,6 +132,11 @@ namespace Api.Infrastructure.Persistence.Migrations
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("id");
 
+                    b.Property<string>("Alias")
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)")
+                        .HasColumnName("alias");
+
                     b.Property<string>("Ci")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("ci");
