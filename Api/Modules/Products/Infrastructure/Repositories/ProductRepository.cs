@@ -1,23 +1,22 @@
 using Api.Modules.Products.Application.Contracts;
 using Api.Modules.Products.Domain;
 using Api.Modules.Shared.Infrastructure.Persistence;
+using Api.Modules.Shared.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 
 namespace Api.Modules.Products.Infrastructure.Repositories;
 
-public class ProductRepository(AppDbContext context) : IProductRepository
+public class ProductRepository(AppDbContext context)
+    : Repository<Product>(context), IProductRepository
 {
+    protected override IQueryable<Product> Query()
+        => _context.Set<Product>()
+            .Include(p => p.Prices);
+
     public async Task<bool> ExistsByNameAsync(string name, CancellationToken ct)
     {
         var cleanName = name.Trim().ToUpper();
-        return await context.Products.AnyAsync(x => x.Name.ToUpper() == cleanName, ct);
-    }
-
-    public async Task<Product> AddAsync(Product product, CancellationToken ct)
-    {
-        await context.Products.AddAsync(product, ct);
-        await context.SaveChangesAsync(ct);
-        return product;
+        return await _context.Products.AnyAsync(x => x.Name.ToUpper() == cleanName, ct);
     }
 
     public async Task<(List<Product> Data, int Total)> GetPagedAsync(
@@ -26,9 +25,8 @@ public class ProductRepository(AppDbContext context) : IProductRepository
         CancellationToken ct
     )
     {
-        var query = context.Products
+        var query = Query()
             .AsNoTracking()
-            .Include(p => p.Prices)
             .OrderBy(p => p.CreatedAt);
 
         var total = await query.CountAsync(ct);

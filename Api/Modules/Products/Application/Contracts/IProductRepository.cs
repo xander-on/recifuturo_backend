@@ -1,10 +1,10 @@
 using Api.Modules.Products.Domain;
+using Api.Modules.Shared.Application.Contracts;
 
 namespace Api.Modules.Products.Application.Contracts;
 
-public interface IProductRepository
+public interface IProductRepository : IRepository<Product>
 {
     Task<bool> ExistsByNameAsync(string name, CancellationToken ct);
-    Task<Product> AddAsync(Product product, CancellationToken ct);
     Task<(List<Product> Data, int Total)> GetPagedAsync(int page, int size, CancellationToken ct);
 }
