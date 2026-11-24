@@ -15,6 +15,6 @@ public static class DeleteRecyclerEndpoint
     {
         var command = new DeleteRecyclerCommand(id);
         var result = await sender.Send(command, ct);
-        return Results.Ok(result);
+        return Results.Ok(new { id = result });
     }
 }

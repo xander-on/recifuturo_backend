@@ -3,9 +3,6 @@ using Api.Modules.UnitMeasures.Application.Dtos;
 
 namespace Api.Modules.Products.Application.Dtos;
 
-public record CreateProductResponse(Guid Id);
-
-
 public record ProductResponse(
     Guid Id,
     string Name,

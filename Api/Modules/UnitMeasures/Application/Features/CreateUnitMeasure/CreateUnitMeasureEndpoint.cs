@@ -16,6 +16,6 @@ public static class CreateUnitMeasureEndpoint
     {
         var command = new CreateUnitMeasureCommand(request);
         var result = await sender.Send(command, ct);
-        return Results.Ok(result);
+        return Results.Ok(new { id = result });
     }
 }

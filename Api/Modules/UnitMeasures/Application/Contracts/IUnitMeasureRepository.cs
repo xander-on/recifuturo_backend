@@ -5,7 +5,9 @@ namespace Api.Modules.UnitMeasures.Application.Contracts;
 
 public interface IUnitMeasureRepository : IRepository<UnitMeasure>
 {
-    Task<bool> ExistsByNameAsync(string name, CancellationToken ct);
+    Task<bool> ExistsByNameAsync(string name, Guid? excludeId, CancellationToken ct);
+
+    Task<bool> IsUsedAsync(Guid id, CancellationToken ct);
 
     Task<UnitMeasure[]> GetByIdsAsync(
         IReadOnlyCollection<Guid> ids,

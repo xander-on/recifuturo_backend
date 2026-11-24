@@ -1,4 +1,3 @@
-using Api.Modules.Products.Application.Dtos;
 using MediatR;
 
 namespace Api.Modules.Products.Application.Features.CreateProduct;
@@ -16,4 +15,4 @@ public record CreateProductPriceRequest(
     Guid UnitMeasureId
 );
 
-public record CreateProductCommand(CreateProductRequest Product) : IRequest<CreateProductResponse>;
+public record CreateProductCommand(CreateProductRequest Product) : IRequest<Guid>;

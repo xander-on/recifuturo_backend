@@ -1,5 +1,4 @@
 using Api.Modules.Recyclers.Application.Contracts;
-using Api.Modules.Recyclers.Application.Dtos;
 using Api.Modules.Recyclers.Domain;
 using Api.Modules.Shared.Application.Exceptions;
 using MediatR;
@@ -7,9 +6,9 @@ using MediatR;
 namespace Api.Modules.Recyclers.Application.Features.CreateRecycler;
 
 public class CreateRecyclerHandler(IRecyclerRepository repository)
-    : IRequestHandler<CreateRecyclerCommand, CreateRecyclerResponse>
+    : IRequestHandler<CreateRecyclerCommand, Guid>
 {
-    public async Task<CreateRecyclerResponse> Handle(
+    public async Task<Guid> Handle(
         CreateRecyclerCommand command,
         CancellationToken ct
     )
@@ -27,14 +26,8 @@ public class CreateRecyclerHandler(IRecyclerRepository repository)
             request.Gender
         );
 
-        await repository.AddAsync(recycler, ct);
+        var createdRecycler = await repository.AddAsync(recycler, ct);
 
-        return new CreateRecyclerResponse(
-            recycler.Id,
-            recycler.Ci,
-            recycler.Name,
-            recycler.Alias,
-            recycler.Gender
-        );
+        return createdRecycler.Id;
     }
 }

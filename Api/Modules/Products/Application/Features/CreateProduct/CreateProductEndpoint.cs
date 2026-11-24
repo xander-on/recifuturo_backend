@@ -16,10 +16,6 @@ public static class CreateProductEndpoint
     {
         var command = new CreateProductCommand(request);
         var result = await sender.Send(command, ct);
-        return Results.Ok(new
-        {
-            message = "Producto creado exitosamente",
-            data = result.Id
-        });
+        return Results.Ok(new { id = result });
     }
 }

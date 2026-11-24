@@ -1,14 +1,13 @@
 using Api.Modules.Recyclers.Application.Contracts;
-using Api.Modules.Recyclers.Application.Dtos;
 using Api.Modules.Shared.Application.Exceptions;
 using MediatR;
 
 namespace Api.Modules.Recyclers.Application.Features.UpdateRecycler;
 
 public class UpdateRecyclerHandler(IRecyclerRepository repository)
-    : IRequestHandler<UpdateRecyclerCommand, UpdateRecyclerResponse>
+    : IRequestHandler<UpdateRecyclerCommand, Guid>
 {
-    public async Task<UpdateRecyclerResponse> Handle(
+    public async Task<Guid> Handle(
         UpdateRecyclerCommand command,
         CancellationToken ct
     )
@@ -27,14 +26,8 @@ public class UpdateRecyclerHandler(IRecyclerRepository repository)
             throw new ConflictException($"La CI '{request.Ci}' ya está en uso.");
 
         recycler.Update(request.Ci, request.Name, request.Alias, request.Gender);
-        await repository.UpdateAsync(recycler, ct);
+        var updatedRecycler = await repository.UpdateAsync(recycler, ct);
 
-        return new UpdateRecyclerResponse(
-            recycler.Id,
-            recycler.Ci,
-            recycler.Name,
-            recycler.Alias,
-            recycler.Gender
-        );
+        return updatedRecycler.Id;
     }
 }

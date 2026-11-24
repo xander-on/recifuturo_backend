@@ -1,5 +1,4 @@
 using Api.Modules.Products.Application.Contracts;
-using Api.Modules.Products.Application.Dtos;
 using Api.Modules.Products.Domain;
 using Api.Modules.Shared.Application.Exceptions;
 using MediatR;
@@ -7,9 +6,9 @@ using MediatR;
 namespace Api.Modules.Products.Application.Features.CreateProduct;
 
 public class CreateProductHandler(IProductRepository repository)
-    : IRequestHandler<CreateProductCommand, CreateProductResponse>
+    : IRequestHandler<CreateProductCommand, Guid>
 {
-    public async Task<CreateProductResponse> Handle(
+    public async Task<Guid> Handle(
         CreateProductCommand command,
         CancellationToken ct
     )
@@ -34,7 +33,8 @@ public class CreateProductHandler(IProductRepository repository)
             ));
         }
 
-        await repository.AddAsync(product, ct);
-        return new CreateProductResponse(product.Id);
+        var createdProduct = await repository.AddAsync(product, ct);
+
+        return createdProduct.Id;
     }
 }

@@ -1,14 +1,13 @@
 using Api.Modules.Recyclers.Application.Contracts;
-using Api.Modules.Recyclers.Application.Dtos;
 using Api.Modules.Shared.Application.Exceptions;
 using MediatR;
 
 namespace Api.Modules.Recyclers.Application.Features.DeleteRecycler;
 
 public class DeleteRecyclerHandler(IRecyclerRepository repository)
-    : IRequestHandler<DeleteRecyclerCommand, DeleteRecyclerResponse>
+    : IRequestHandler<DeleteRecyclerCommand, Guid>
 {
-    public async Task<DeleteRecyclerResponse> Handle(
+    public async Task<Guid> Handle(
         DeleteRecyclerCommand command,
         CancellationToken ct
     )
@@ -19,7 +18,8 @@ public class DeleteRecyclerHandler(IRecyclerRepository repository)
         if (recycler.IsDeleted)
             throw new BadRequestException($"Reciclador con ID {command.Id} ya ha sido eliminado.");
 
-        await repository.DeleteAsync(recycler, ct);
-        return new DeleteRecyclerResponse(command.Id);
+        var deletedRecycler = await repository.DeleteAsync(recycler, ct);
+
+        return deletedRecycler.Id;
     }
 }

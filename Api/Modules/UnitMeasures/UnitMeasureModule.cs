@@ -1,7 +1,9 @@
 using Api.Modules.UnitMeasures.Application.Contracts;
 using Api.Modules.UnitMeasures.Application.Features.CreateUnitMeasure;
+using Api.Modules.UnitMeasures.Application.Features.DeleteUnitMeasure;
 using Api.Modules.UnitMeasures.Application.Features.GetUnitMeasures;
 using Api.Modules.UnitMeasures.Application.Features.GetUnitMeasuresByIds;
+using Api.Modules.UnitMeasures.Application.Features.UpdateUnitMeasure;
 using Api.Modules.UnitMeasures.Infrastructure.Repositories;
 
 namespace Api.Modules.UnitMeasures;
@@ -27,6 +29,8 @@ public static class UnitMeasureModule
         group.MapGetUnitMeasures();
         group.MapGetUnitMeasuresByIds();
         group.MapCreateUnitMeasure();
+        group.MapUpdateUnitMeasure();
+        group.MapDeleteUnitMeasure();
 
         return group;
     }

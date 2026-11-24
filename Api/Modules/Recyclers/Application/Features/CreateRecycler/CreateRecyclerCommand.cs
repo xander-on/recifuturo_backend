@@ -1,4 +1,3 @@
-using Api.Modules.Recyclers.Application.Dtos;
 using Api.Modules.Shared.Domain;
 using FluentValidation;
 using MediatR;
@@ -14,7 +13,7 @@ public record CreateRecyclerRequest(
 
 
 public record CreateRecyclerCommand(CreateRecyclerRequest Recycler)
-    : IRequest<CreateRecyclerResponse>;
+    : IRequest<Guid>;
 
 public class CreateRecyclerValidator : AbstractValidator<CreateRecyclerCommand>
 {
