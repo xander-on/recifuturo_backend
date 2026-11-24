@@ -1,7 +1,7 @@
 using Api.Modules.Products.Domain;
+using Api.Modules.UnitMeasures.Application.Dtos;
 
 namespace Api.Modules.Products.Application.Dtos;
-
 
 public record ProductPriceResponse(
     Guid Id,
@@ -9,15 +9,14 @@ public record ProductPriceResponse(
     decimal? ValueB,
     decimal? ValueC,
     decimal? ValueD,
-    Guid? UnitMeasureId
+    UnitMeasureResponse? UnitMeasure
 );
-
-
 
 public static class ProductPriceMapper
 {
     public static ProductPriceResponse ToResponse(
-        this ProductPrice price
+        this ProductPrice price,
+        UnitMeasureResponse? unitMeasure
     )
         => new(
             price.Id,
@@ -25,6 +24,6 @@ public static class ProductPriceMapper
             price.ValueB,
             price.ValueC,
             price.ValueD,
-            price.UnitMeasureId
+            unitMeasure
         );
 }

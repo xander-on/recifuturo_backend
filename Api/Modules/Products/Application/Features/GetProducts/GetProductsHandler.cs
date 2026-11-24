@@ -1,11 +1,15 @@
+using System.Text.Json;
 using Api.Modules.Products.Application.Contracts;
 using Api.Modules.Products.Application.Dtos;
+using Api.Modules.Shared.Application.Helpers;
 using MediatR;
 
 namespace Api.Modules.Products.Application.Features.GetProducts;
 
-public class GetProductsHandler(IProductRepository repository)
-    : IRequestHandler<GetProductsQuery, GetProductsResponse>
+public class GetProductsHandler(
+    IProductRepository repository,
+    IUnitMeasureProvider unitMeasureProvider
+): IRequestHandler<GetProductsQuery, GetProductsResponse>
 {
     public async Task<GetProductsResponse> Handle(
         GetProductsQuery query,
@@ -13,16 +17,21 @@ public class GetProductsHandler(IProductRepository repository)
     )
     {
         var request = query.Request;
-        
+
         var (products, total) = await repository.GetPagedAsync(
             request.Page,
             request.Size,
             ct
         );
 
-        var data = products
-            .Select(product => product.ToResponse())
-            .ToList();
+        var allUnitMeasures = await unitMeasureProvider.GetUnitMeasuresAsync(ct);
+
+        var data = new List<ProductResponse>();
+
+        foreach (var product in products)
+            data.Add(product.ToResponse(allUnitMeasures));
+            
+        ConsoleHelper.Print(data);
 
         return new GetProductsResponse(
             data,

@@ -6,7 +6,7 @@ using Api.Modules.UnitMeasures;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.SharedServices(builder.Configuration);
-builder.Services.ProductServices();
+builder.Services.ProductServices(builder.Configuration);
 builder.Services.UnitMeasureServices();
 builder.Services.RecyclerServices();
 

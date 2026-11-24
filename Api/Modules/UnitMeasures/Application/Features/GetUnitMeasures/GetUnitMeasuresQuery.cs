@@ -3,4 +3,4 @@ using MediatR;
 
 namespace Api.Modules.UnitMeasures.Application.Features.GetUnitMeasures;
 
-public record GetUnitMeasuresQuery() : IRequest<List<UnitMeasureResponse>>;
+public record GetUnitMeasuresQuery() : IRequest<UnitMeasureResponse[]>;

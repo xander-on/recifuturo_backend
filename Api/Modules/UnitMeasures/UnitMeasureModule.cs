@@ -1,7 +1,7 @@
 using Api.Modules.UnitMeasures.Application.Contracts;
 using Api.Modules.UnitMeasures.Application.Features.CreateUnitMeasure;
 using Api.Modules.UnitMeasures.Application.Features.GetUnitMeasures;
-using Api.Modules.UnitMeasures.Infrastructure.Readers;
+using Api.Modules.UnitMeasures.Application.Features.GetUnitMeasuresByIds;
 using Api.Modules.UnitMeasures.Infrastructure.Repositories;
 
 namespace Api.Modules.UnitMeasures;
@@ -13,10 +13,8 @@ public static class UnitMeasureModule
     )
     {
         services.AddScoped<IUnitMeasureRepository, UnitMeasureRepository>();
-        services.AddScoped<IUnitMeasureReader, UnitMeasureReader>();
         return services;
     }
-    
 
     public static IEndpointRouteBuilder UnitMeasureEndpoints(
         this IEndpointRouteBuilder endpoints
@@ -27,6 +25,7 @@ public static class UnitMeasureModule
             .WithTags("UnitMeasures");
 
         group.MapGetUnitMeasures();
+        group.MapGetUnitMeasuresByIds();
         group.MapCreateUnitMeasure();
 
         return group;

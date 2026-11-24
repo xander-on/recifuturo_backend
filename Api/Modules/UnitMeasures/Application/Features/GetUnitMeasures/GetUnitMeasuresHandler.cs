@@ -1,14 +1,22 @@
 using Api.Modules.UnitMeasures.Application.Contracts;
 using Api.Modules.UnitMeasures.Application.Dtos;
+using Api.Modules.UnitMeasures.Application.Mappers;
 using MediatR;
 
 namespace Api.Modules.UnitMeasures.Application.Features.GetUnitMeasures;
 
 public class GetUnitMeasuresHandler(IUnitMeasureRepository repository)
-    : IRequestHandler<GetUnitMeasuresQuery, List<UnitMeasureResponse>>
+    : IRequestHandler<GetUnitMeasuresQuery, UnitMeasureResponse[]>
 {
-    public async Task<List<UnitMeasureResponse>> Handle(
+    public async Task<UnitMeasureResponse[]> Handle(
         GetUnitMeasuresQuery query,
         CancellationToken ct
-    ) => await repository.GetAllAsync(ct);
+    )
+    {
+        var unitMeasures = await repository.GetAllAsync(ct);
+
+        return unitMeasures
+            .Select(u => u.ToResponse())
+            .ToArray();
+    }
 }
