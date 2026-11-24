@@ -16,7 +16,7 @@ public class CreateProductHandler(IProductRepository repository)
         var request = command.Product;
         var cleanName = request.Name.Trim().ToUpper();
 
-        if (await repository.ExistsByNameAsync(cleanName, ct))
+        if (await repository.ExistsByNameAsync(cleanName, Guid.Empty, ct))
             throw new ConflictException($"El producto '{cleanName}' ya existe.");
 
         var product = Product.Create(request.Name);

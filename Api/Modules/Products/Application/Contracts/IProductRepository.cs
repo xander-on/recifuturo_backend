@@ -5,6 +5,6 @@ namespace Api.Modules.Products.Application.Contracts;
 
 public interface IProductRepository : IRepository<Product>
 {
-    Task<bool> ExistsByNameAsync(string name, CancellationToken ct);
+    Task<bool> ExistsByNameAsync(string name, Guid excludeId, CancellationToken ct);
     Task<(List<Product> Data, int Total)> GetPagedAsync(int page, int size, CancellationToken ct);
 }

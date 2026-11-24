@@ -13,10 +13,17 @@ public class ProductRepository(AppDbContext context)
         => _context.Set<Product>()
             .Include(p => p.Prices);
 
-    public async Task<bool> ExistsByNameAsync(string name, CancellationToken ct)
+    public async Task<bool> ExistsByNameAsync(
+        string name,
+        Guid excludeId,
+        CancellationToken ct
+    )
     {
         var cleanName = name.Trim().ToUpper();
-        return await _context.Products.AnyAsync(x => x.Name.ToUpper() == cleanName, ct);
+        return await _context.Products.AnyAsync(
+            x => x.Name.ToUpper() == cleanName && x.Id != excludeId,
+            ct
+        );
     }
 
     public async Task<(List<Product> Data, int Total)> GetPagedAsync(
