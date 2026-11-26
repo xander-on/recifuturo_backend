@@ -18,7 +18,8 @@ public class GetProductsHandler(
     {
         var request = query.Request;
 
-        var (products, total) = await repository.GetPagedAsync(
+        var (products, total) = await repository.GetFilteredAsync(
+            request.Id,
             request.Page,
             request.Size,
             ct
@@ -31,7 +32,7 @@ public class GetProductsHandler(
         foreach (var product in products)
             data.Add(product.ToResponse(allUnitMeasures));
             
-        ConsoleHelper.Print(data);
+        // ConsoleHelper.Print(data);
 
         return new GetProductsResponse(
             data,

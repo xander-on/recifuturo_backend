@@ -1,4 +1,5 @@
 using Api.Modules.Products.Application.Contracts;
+using Api.Modules.Products.Application.Features.AddProductPrice;
 using Api.Modules.Products.Application.Features.CreateProduct;
 using Api.Modules.Products.Application.Features.DeleteProduct;
 using Api.Modules.Products.Application.Features.GetProducts;
@@ -30,6 +31,7 @@ public static class ProductModule
         return services;
     }
 
+
     public static IEndpointRouteBuilder ProductEndpoints(this IEndpointRouteBuilder endpoints)
     {
         var group = endpoints
@@ -38,9 +40,10 @@ public static class ProductModule
 
         group.MapGetProducts();
         group.MapCreateProduct();
-        group.MapDeleteProduct();
+        group.MapAddProductPrice();
         group.MapUpdateProduct();
         group.MapUpdateProductPrice();
+        group.MapDeleteProduct();
 
         return group;
     }

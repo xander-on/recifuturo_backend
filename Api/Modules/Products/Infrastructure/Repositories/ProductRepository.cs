@@ -26,15 +26,19 @@ public class ProductRepository(AppDbContext context)
         );
     }
 
-    public async Task<(List<Product> Data, int Total)> GetPagedAsync(
+    public async Task<(List<Product> Data, int Total)> GetFilteredAsync(
+        Guid? id,
         int page,
         int size,
         CancellationToken ct
     )
     {
-        var query = Query()
+        IQueryable<Product> query = Query()
             .AsNoTracking()
             .OrderBy(p => p.CreatedAt);
+
+        if(id.HasValue)
+            query = query.Where(p => p.Id == id.Value);
 
         var total = await query.CountAsync(ct);
 

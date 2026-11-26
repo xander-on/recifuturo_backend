@@ -4,6 +4,7 @@ using MediatR;
 namespace Api.Modules.Products.Application.Features.GetProducts;
 
 public record GetProductsRequest(
+    Guid? Id,
     int Page = 1,
     int Size = 10
 );
