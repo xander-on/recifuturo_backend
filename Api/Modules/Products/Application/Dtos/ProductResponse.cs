@@ -7,7 +7,7 @@ public record ProductResponse(
     Guid Id,
     string Name,
     bool IsActive,
-    List<ProductPriceResponse> Prices
+    ProductPriceResponse Price
 );
 
 
@@ -18,18 +18,14 @@ public static class ProductMapper
         UnitMeasureResponse[] allUnitMeasures
     )
     {
-        var prices = new List<ProductPriceResponse>();
-        foreach(var price in product.Prices)
-        {
-            var unitMeasure = allUnitMeasures.FirstOrDefault(u => u.Id == price.UnitMeasureId);
-            prices.Add(price.ToResponse(unitMeasure));
-        }
-        
+        var unitMeasure = allUnitMeasures
+            .FirstOrDefault(u => u.Id == product.Price.UnitMeasureId);
+
         return new(
             product.Id,
             product.Name,
             product.IsActive,
-            prices
+            product.Price.ToResponse(unitMeasure)
         );
     }
 }

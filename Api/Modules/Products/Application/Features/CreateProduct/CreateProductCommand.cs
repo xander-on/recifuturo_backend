@@ -4,7 +4,7 @@ namespace Api.Modules.Products.Application.Features.CreateProduct;
 
 public record CreateProductRequest(
     string Name,
-    List<CreateProductPriceRequest> Prices
+    CreateProductPriceRequest Price
 );
 
 public record CreateProductPriceRequest(

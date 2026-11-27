@@ -6,6 +6,9 @@ public class UpdateProductPriceValidator : AbstractValidator<UpdateProductPriceC
 {
     public UpdateProductPriceValidator()
     {
+        RuleFor(x => x.ProductId)
+            .NotEmpty().WithMessage("El producto es requerido.");
+
         RuleFor(x => x.Price)
             .NotNull().WithMessage("La petición es requerida.");
 

@@ -47,6 +47,10 @@ namespace Api.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(150)")
                         .HasColumnName("name");
 
+                    b.Property<Guid>("PriceId")
+                        .HasColumnType("uniqueidentifier")
+                        .HasColumnName("price_id");
+
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2")
                         .HasColumnName("updated_at");
@@ -58,6 +62,10 @@ namespace Api.Infrastructure.Persistence.Migrations
                         .IsUnique()
                         .HasDatabaseName("ix_products_name")
                         .HasFilter("is_deleted = 0");
+
+                    b.HasIndex("PriceId")
+                        .IsUnique()
+                        .HasDatabaseName("ix_products_price_id");
 
                     b.ToTable("products", (string)null);
                 });
@@ -80,10 +88,6 @@ namespace Api.Infrastructure.Persistence.Migrations
                     b.Property<bool>("IsDeleted")
                         .HasColumnType("bit")
                         .HasColumnName("is_deleted");
-
-                    b.Property<Guid>("ProductId")
-                        .HasColumnType("uniqueidentifier")
-                        .HasColumnName("product_id");
 
                     b.Property<Guid>("UnitMeasureId")
                         .HasColumnType("uniqueidentifier")
@@ -115,9 +119,6 @@ namespace Api.Infrastructure.Persistence.Migrations
 
                     b.HasKey("Id")
                         .HasName("pk_product_prices");
-
-                    b.HasIndex("ProductId")
-                        .HasDatabaseName("ix_product_prices_product_id");
 
                     b.HasIndex("UnitMeasureId")
                         .HasDatabaseName("ix_product_prices_unit_measure_id");
@@ -224,19 +225,16 @@ namespace Api.Infrastructure.Persistence.Migrations
                     b.ToTable("unit_measures", (string)null);
                 });
 
-            modelBuilder.Entity("Api.Modules.Products.Domain.ProductPrice", b =>
-                {
-                    b.HasOne("Api.Modules.Products.Domain.Product", null)
-                        .WithMany("Prices")
-                        .HasForeignKey("ProductId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired()
-                        .HasConstraintName("fk_product_prices_products_product_id");
-                });
-
             modelBuilder.Entity("Api.Modules.Products.Domain.Product", b =>
                 {
-                    b.Navigation("Prices");
+                    b.HasOne("Api.Modules.Products.Domain.ProductPrice", "Price")
+                        .WithOne()
+                        .HasForeignKey("Api.Modules.Products.Domain.Product", "PriceId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired()
+                        .HasConstraintName("fk_products_product_prices_price_id");
+
+                    b.Navigation("Price");
                 });
 #pragma warning restore 612, 618
         }

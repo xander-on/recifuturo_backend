@@ -1,5 +1,4 @@
 using Api.Modules.Products.Application.Contracts;
-using Api.Modules.Products.Application.Features.AddProductPrice;
 using Api.Modules.Products.Application.Features.CreateProduct;
 using Api.Modules.Products.Application.Features.DeleteProduct;
 using Api.Modules.Products.Application.Features.GetProducts;
@@ -18,7 +17,6 @@ public static class ProductModule
     )
     {
         services.AddScoped<IProductRepository, ProductRepository>();
-        services.AddScoped<IProductPriceRepository, ProductPriceRepository>();
 
         services.AddHttpClient<IUnitMeasureProvider, HttpUnitMeasureProvider>(client =>
         {
@@ -40,7 +38,6 @@ public static class ProductModule
 
         group.MapGetProducts();
         group.MapCreateProduct();
-        group.MapAddProductPrice();
         group.MapUpdateProduct();
         group.MapUpdateProductPrice();
         group.MapDeleteProduct();

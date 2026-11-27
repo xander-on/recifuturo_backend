@@ -11,7 +11,7 @@ public class ProductRepository(AppDbContext context)
 {
     protected override IQueryable<Product> Query()
         => _context.Set<Product>()
-            .Include(p => p.Prices);
+            .Include(p => p.Price);
 
     public async Task<bool> ExistsByNameAsync(
         string name,

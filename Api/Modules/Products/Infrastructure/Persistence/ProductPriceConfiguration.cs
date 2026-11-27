@@ -16,13 +16,6 @@ public class ProductPriceConfiguration : IEntityTypeConfiguration<ProductPrice>
         entity.Property(p => p.ValueC).HasPrecision(18, 4);
         entity.Property(p => p.ValueD).HasPrecision(18, 4);
 
-        entity.Property(p => p.ProductId).IsRequired();
-
-        entity.HasOne<Product>()
-            .WithMany(p => p.Prices)
-            .HasForeignKey(p => p.ProductId)
-            .OnDelete(DeleteBehavior.Cascade);
-
         entity.Property(p => p.UnitMeasureId).IsRequired();
         entity.HasIndex(p => p.UnitMeasureId);
     }

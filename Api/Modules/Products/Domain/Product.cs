@@ -5,7 +5,8 @@ namespace Api.Modules.Products.Domain;
 public class Product : Base
 {
     public string Name { get; private set; } = null!;
-    public List<ProductPrice> Prices { get; private set; } = [];
+    public Guid PriceId { get; private set; }
+    public ProductPrice Price { get; private set; } = null!;
 
     private Product() { }
 
@@ -19,7 +20,11 @@ public class Product : Base
 
     public void AddPrice(ProductPrice price)
     {
-        Prices.Add(price);
+        if (PriceId != Guid.Empty)
+            throw new InvalidOperationException("El producto ya tiene un precio.");
+
+        Price = price;
+        PriceId = price.Id;
     }
 
     public void Update(string? name, bool? isActive)
@@ -37,7 +42,6 @@ public class Product : Base
     }
 
     public void UpdatePrice(
-        Guid id,
         Guid? unitMeasureId,
         decimal? a,
         decimal? b,
@@ -45,17 +49,9 @@ public class Product : Base
         decimal? d
     )
     {
-        GetPrice(id).Update(unitMeasureId, a, b, c, d);
-    }
+        if (Price is null || Price.IsDeleted)
+            throw new KeyNotFoundException("Precio no encontrado en el producto.");
 
-    public void DeletePrice(Guid id)
-    {
-        GetPrice(id).Delete();
+        Price.Update(unitMeasureId, a, b, c, d);
     }
-
-    private ProductPrice GetPrice(Guid id)
-        => Prices.FirstOrDefault(p => p.Id == id && !p.IsDeleted)
-            ?? throw new KeyNotFoundException(
-                $"Precio con ID {id} no encontrado en el producto."
-            );
 }

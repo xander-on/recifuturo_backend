@@ -19,9 +19,12 @@ public class ProductConfiguration : IEntityTypeConfiguration<Product>
             .IsUnique()
             .HasFilter("is_deleted = 0");
 
-        entity.HasMany(p => p.Prices)
+        entity.HasIndex(p => p.PriceId)
+            .IsUnique();
+
+        entity.HasOne(p => p.Price)
             .WithOne()
-            .HasForeignKey(pp => pp.ProductId)
-            .OnDelete(DeleteBehavior.Cascade);
+            .HasForeignKey<Product>(p => p.PriceId)
+            .OnDelete(DeleteBehavior.Restrict);
     }
 }

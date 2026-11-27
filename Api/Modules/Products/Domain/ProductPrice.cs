@@ -4,7 +4,6 @@ namespace Api.Modules.Products.Domain;
 
 public class ProductPrice : Base
 {
-    public Guid ProductId { get; private set; }
     public Guid UnitMeasureId { get; private set; }
 
     public decimal? ValueA { get; private set; }
@@ -15,7 +14,6 @@ public class ProductPrice : Base
     private ProductPrice() { }
 
     private ProductPrice(
-        Guid productId,
         Guid unitMeasureId,
         decimal? a,
         decimal? b,
@@ -24,7 +22,6 @@ public class ProductPrice : Base
     )
     {
         Id = Guid.NewGuid();
-        ProductId = productId;
         UnitMeasureId = unitMeasureId;
         ValueA = a;
         ValueB = b;
@@ -33,7 +30,6 @@ public class ProductPrice : Base
     }
 
     public static ProductPrice Create(
-        Guid productId,
         Guid unitMeasureId,
         decimal? a,
         decimal? b,
@@ -45,7 +41,7 @@ public class ProductPrice : Base
         Validate(b, "ValueB");
         Validate(c, "ValueC");
         Validate(d, "ValueD");
-        return new ProductPrice(productId, unitMeasureId, a, b, c, d);
+        return new ProductPrice(unitMeasureId, a, b, c, d);
     }
 
 

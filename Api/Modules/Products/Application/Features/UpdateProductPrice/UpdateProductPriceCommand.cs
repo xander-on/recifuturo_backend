@@ -11,6 +11,6 @@ public record UpdateProductPriceRequest(
 );
 
 public record UpdateProductPriceCommand(
-    Guid PriceId,
+    Guid ProductId,
     UpdateProductPriceRequest Price
 ) : IRequest<Guid>;
