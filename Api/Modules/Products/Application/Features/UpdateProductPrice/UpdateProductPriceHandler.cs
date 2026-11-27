@@ -19,10 +19,9 @@ public class UpdateProductPriceHandler(IProductRepository productRepository)
 
         product.UpdatePrice(
             command.Price.UnitMeasureId,
-            command.Price.ValueA,
-            command.Price.ValueB,
-            command.Price.ValueC,
-            command.Price.ValueD
+            command.Price.Low,
+            command.Price.Normal,
+            command.Price.High
         );
 
         await productRepository.UpdateAsync(product, ct);

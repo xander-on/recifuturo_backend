@@ -20,10 +20,9 @@ public class CreateProductValidator : AbstractValidator<CreateProductCommand>
 
             RuleFor(x => x.Product.Price!)
                 .Must(p =>
-                    p.ValueA.HasValue ||
-                    p.ValueB.HasValue ||
-                    p.ValueC.HasValue ||
-                    p.ValueD.HasValue
+                    p.Low.HasValue ||
+                    p.Normal.HasValue ||
+                    p.High.HasValue
                 )
                 .WithMessage("Debe enviar al menos un valor");
         });

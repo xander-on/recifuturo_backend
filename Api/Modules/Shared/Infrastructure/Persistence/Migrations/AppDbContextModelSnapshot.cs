@@ -81,6 +81,11 @@ namespace Api.Infrastructure.Persistence.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("created_at");
 
+                    b.Property<decimal?>("High")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("high");
+
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit")
                         .HasColumnName("is_active");
@@ -89,6 +94,16 @@ namespace Api.Infrastructure.Persistence.Migrations
                         .HasColumnType("bit")
                         .HasColumnName("is_deleted");
 
+                    b.Property<decimal?>("Low")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("low");
+
+                    b.Property<decimal?>("Normal")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("normal");
+
                     b.Property<Guid>("UnitMeasureId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("unit_measure_id");
@@ -96,26 +111,6 @@ namespace Api.Infrastructure.Persistence.Migrations
                     b.Property<DateTime>("UpdatedAt")
                         .HasColumnType("datetime2")
                         .HasColumnName("updated_at");
-
-                    b.Property<decimal?>("ValueA")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)")
-                        .HasColumnName("value_a");
-
-                    b.Property<decimal?>("ValueB")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)")
-                        .HasColumnName("value_b");
-
-                    b.Property<decimal?>("ValueC")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)")
-                        .HasColumnName("value_c");
-
-                    b.Property<decimal?>("ValueD")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)")
-                        .HasColumnName("value_d");
 
                     b.HasKey("Id")
                         .HasName("pk_product_prices");

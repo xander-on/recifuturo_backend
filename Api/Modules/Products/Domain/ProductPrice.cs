@@ -6,65 +6,56 @@ public class ProductPrice : Base
 {
     public Guid UnitMeasureId { get; private set; }
 
-    public decimal? ValueA { get; private set; }
-    public decimal? ValueB { get; private set; }
-    public decimal? ValueC { get; private set; }
-    public decimal? ValueD { get; private set; }
+    public decimal? Low { get; private set; }
+    public decimal? Normal { get; private set; }
+    public decimal? High { get; private set; }
 
     private ProductPrice() { }
 
     private ProductPrice(
         Guid unitMeasureId,
-        decimal? a,
-        decimal? b,
-        decimal? c,
-        decimal? d
+        decimal? low,
+        decimal? normal,
+        decimal? high
     )
     {
         Id = Guid.NewGuid();
         UnitMeasureId = unitMeasureId;
-        ValueA = a;
-        ValueB = b;
-        ValueC = c;
-        ValueD = d;
+        Low = low;
+        Normal = normal;
+        High = high;
     }
 
     public static ProductPrice Create(
         Guid unitMeasureId,
-        decimal? a,
-        decimal? b,
-        decimal? c,
-        decimal? d
+        decimal? low,
+        decimal? normal,
+        decimal? high
     )
     {
-        Validate(a, "ValueA");
-        Validate(b, "ValueB");
-        Validate(c, "ValueC");
-        Validate(d, "ValueD");
-        return new ProductPrice(unitMeasureId, a, b, c, d);
+        Validate(low, "Low");
+        Validate(normal, "Normal");
+        Validate(high, "High");
+        return new ProductPrice(unitMeasureId, low, normal, high);
     }
-
 
     public void Update(
         Guid? unitMeasureId,
-        decimal? a,
-        decimal? b,
-        decimal? c,
-        decimal? d
+        decimal? low,
+        decimal? normal,
+        decimal? high
     )
     {
-        if (a.HasValue) Validate(a, "ValueA");
-        if (b.HasValue) Validate(b, "ValueB");
-        if (c.HasValue) Validate(c, "ValueC");
-        if (d.HasValue) Validate(d, "ValueD");
+        if (low.HasValue) Validate(low, "Low");
+        if (normal.HasValue) Validate(normal, "Normal");
+        if (high.HasValue) Validate(high, "High");
 
         if (unitMeasureId.HasValue && unitMeasureId.Value != Guid.Empty)
             UnitMeasureId = unitMeasureId.Value;
 
-        if (a.HasValue) ValueA = a;
-        if (b.HasValue) ValueB = b;
-        if (c.HasValue) ValueC = c;
-        if (d.HasValue) ValueD = d;
+        if (low.HasValue) Low = low;
+        if (normal.HasValue) Normal = normal;
+        if (high.HasValue) High = high;
     }
 
     private static void Validate(decimal? value, string name)

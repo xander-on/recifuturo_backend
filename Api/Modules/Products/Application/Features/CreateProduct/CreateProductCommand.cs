@@ -8,10 +8,9 @@ public record CreateProductRequest(
 );
 
 public record CreateProductPriceRequest(
-    decimal? ValueA,
-    decimal? ValueB,
-    decimal? ValueC,
-    decimal? ValueD,
+    decimal? Low,
+    decimal? Normal,
+    decimal? High,
     Guid UnitMeasureId
 );
 

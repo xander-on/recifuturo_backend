@@ -4,10 +4,9 @@ namespace Api.Modules.Products.Application.Features.UpdateProductPrice;
 
 public record UpdateProductPriceRequest(
     Guid? UnitMeasureId,
-    decimal? ValueA,
-    decimal? ValueB,
-    decimal? ValueC,
-    decimal? ValueD
+    decimal? Low,
+    decimal? Normal,
+    decimal? High
 );
 
 public record UpdateProductPriceCommand(

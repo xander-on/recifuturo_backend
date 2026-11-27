@@ -17,10 +17,9 @@ Content-Type: application/json
   "name": "Papel reciclado",
   "price": {
     "unitMeasureId": "11111111-1111-1111-1111-111111111111",
-    "valueA": 10.5,
-    "valueB": null,
-    "valueC": null,
-    "valueD": null
+    "low": 10.5,
+    "normal": null,
+    "high": null
   }
 }
 

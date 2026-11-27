@@ -11,10 +11,9 @@ public class ProductPriceConfiguration : IEntityTypeConfiguration<ProductPrice>
         entity.HasKey(p => p.Id);
         entity.HasQueryFilter(p => !p.IsDeleted);
 
-        entity.Property(p => p.ValueA).HasPrecision(18, 4);
-        entity.Property(p => p.ValueB).HasPrecision(18, 4);
-        entity.Property(p => p.ValueC).HasPrecision(18, 4);
-        entity.Property(p => p.ValueD).HasPrecision(18, 4);
+        entity.Property(p => p.Low).HasPrecision(18, 4);
+        entity.Property(p => p.Normal).HasPrecision(18, 4);
+        entity.Property(p => p.High).HasPrecision(18, 4);
 
         entity.Property(p => p.UnitMeasureId).IsRequired();
         entity.HasIndex(p => p.UnitMeasureId);
