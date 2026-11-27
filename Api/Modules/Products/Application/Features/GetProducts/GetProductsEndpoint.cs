@@ -13,7 +13,11 @@ public static class GetProductsEndpoint
         CancellationToken ct
     )
     {
-        var result = await sender.Send(new GetProductsQuery(request), ct);
+        var result = await sender.Send(
+            new GetProductsQuery(request), 
+            ct
+        );
+        
         return Results.Ok(result);
     }
 }

@@ -13,7 +13,6 @@ public record ProductResponse(
 
 public static class ProductMapper
 {
-
     public static ProductResponse ToResponse(
         this Product product,
         UnitMeasureResponse[] allUnitMeasures

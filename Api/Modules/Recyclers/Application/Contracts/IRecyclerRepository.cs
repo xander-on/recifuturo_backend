@@ -1,15 +1,27 @@
 using Api.Modules.Recyclers.Application.Dtos;
 using Api.Modules.Recyclers.Domain;
+using Api.Modules.Shared.Application.Contracts;
 
 namespace Api.Modules.Recyclers.Application.Contracts;
 
-public interface IRecyclerRepository
+public interface IRecyclerRepository:IRepository<Recycler>
 {
-    Task<bool> NameExistsAsync(string name, Guid? excludeId, CancellationToken ct);
-    Task<bool> CiExistsAsync(string ci, Guid? excludeId, CancellationToken ct);
-    Task<Recycler?> GetByIdAsync(Guid id, CancellationToken ct);
-    Task<Recycler> AddAsync(Recycler recycler, CancellationToken ct);
-    Task<Recycler> UpdateAsync(Recycler recycler, CancellationToken ct);
-    Task<Recycler> DeleteAsync(Recycler recycler, CancellationToken ct);
-    Task<List<RecyclerResponse>> GetAllAsync(CancellationToken ct);
+    Task<bool> ExistsByNameAsync(
+        string name, 
+        Guid? excludeId, 
+        CancellationToken ct
+    );
+
+    Task<bool> CiExistsAsync(
+        string ci, 
+        Guid? excludeId, 
+        CancellationToken ct
+    );
+
+    Task<(List<Recycler> Data, int Total)> GetFilteredAsync(
+        Guid? id, 
+        int page, 
+        int size, 
+        CancellationToken ct
+    );
 }

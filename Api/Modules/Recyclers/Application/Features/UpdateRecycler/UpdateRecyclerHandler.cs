@@ -18,7 +18,7 @@ public class UpdateRecyclerHandler(IRecyclerRepository repository)
         var request = command.Recycler;
 
         if (request.Name is not null &&
-            await repository.NameExistsAsync(request.Name, command.Id, ct))
+            await repository.ExistsByNameAsync(request.Name, command.Id, ct))
             throw new ConflictException($"El nombre '{request.Name}' ya está en uso.");
 
         if (request.Ci is not null &&

@@ -16,7 +16,7 @@ public class CreateRecyclerHandler(IRecyclerRepository repository)
         var request = command.Recycler;
         var cleanName = request.Name.Trim().ToUpper();
 
-        if (await repository.NameExistsAsync(cleanName, null, ct))
+        if (await repository.ExistsByNameAsync(cleanName, null, ct))
             throw new ConflictException($"El reciclador '{cleanName}' ya existe.");
 
         var recycler = Recycler.Create(
