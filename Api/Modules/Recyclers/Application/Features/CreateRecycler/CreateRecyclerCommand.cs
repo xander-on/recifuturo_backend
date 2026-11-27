@@ -1,3 +1,4 @@
+using Api.Modules.Recyclers.Domain;
 using Api.Modules.Shared.Domain;
 using FluentValidation;
 using MediatR;
@@ -8,7 +9,8 @@ public record CreateRecyclerRequest(
     string? Ci,
     string Name,
     string? Alias,
-    Gender Gender
+    Gender Gender,
+    RecyclerCategory? Category
 );
 
 
@@ -26,5 +28,9 @@ public class CreateRecyclerValidator : AbstractValidator<CreateRecyclerCommand>
         RuleFor(x => x.Recycler.Alias)
             .MaximumLength(100).WithMessage("El alias debe tener máximo 100 caracteres")
             .When(x => x.Recycler.Alias is not null);
+
+        RuleFor(x => x.Recycler.Category)
+            .IsInEnum().WithMessage("La categoría no es válida")
+            .When(x => x.Recycler.Category is not null);
     }
 }

@@ -23,7 +23,8 @@ public class CreateRecyclerHandler(IRecyclerRepository repository)
             request.Ci,
             request.Name,
             request.Alias,
-            request.Gender
+            request.Gender,
+            request.Category ?? RecyclerCategory.Normal
         );
 
         var createdRecycler = await repository.AddAsync(recycler, ct);

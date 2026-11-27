@@ -9,30 +9,55 @@ public class Recycler : Base
     public string Name { get; private set; } = string.Empty;
     public string? Alias { get; private set; }
     public Gender Gender { get; private set; }
+    public RecyclerCategory Category { get; private set; }
 
     private Recycler() { }
 
-    private Recycler(Guid id, string? ci, string name, string? alias, Gender gender)
+    private Recycler(
+        Guid id,
+        string? ci,
+        string name,
+        string? alias,
+        Gender gender,
+        RecyclerCategory category
+    )
     {
+        if (!Enum.IsDefined(category))
+            throw new ArgumentException("La categoría no es válida.", nameof(category));
+
         Id = id;
         Ci = ci;
         Name = name;
         Alias = alias;
         Gender = gender;
+        Category = category;
     }
 
-    public static Recycler Create(string? ci, string name, string? alias, Gender gender)
+    public static Recycler Create(
+        string? ci,
+        string name,
+        string? alias,
+        Gender gender,
+        RecyclerCategory category
+    )
     {
-        return new Recycler(
+        return new(
             Guid.NewGuid(),
             ci,
             name,
             alias,
-            gender
+            gender,
+            category
         );
     }
 
-    public void Update(string? ci, string? name, string? alias, Gender? gender)
+    public void Update(
+        string? ci,
+        string? name,
+        string? alias,
+        Gender? gender,
+        RecyclerCategory? category
+    )
     {
         if (ci is not null)
             Ci = ci;
@@ -45,5 +70,13 @@ public class Recycler : Base
 
         if (gender is not null)
             Gender = gender.Value;
+
+        if (category is not null)
+        {
+            if (!Enum.IsDefined(category.Value))
+                throw new ArgumentException("La categoría no es válida.", nameof(category));
+
+            Category = category.Value;
+        }
     }
 }

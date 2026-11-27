@@ -54,7 +54,8 @@ Content-Type: application/json
 {
   "ci": "1234567",
   "name": "Juan Perez",
-  "gender": 1
+  "gender": 1,
+  "category": 1
 }
 
 ###
@@ -63,7 +64,8 @@ PATCH {{Api_HostAddress}}/api/v1/recyclers/11111111-1111-1111-1111-111111111111
 Content-Type: application/json
 
 {
-  "name": "Juan Pablo Perez"
+  "name": "Juan Pablo Perez",
+  "category": 3
 }
 
 ###

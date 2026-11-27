@@ -137,6 +137,12 @@ namespace Api.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(100)")
                         .HasColumnName("alias");
 
+                    b.Property<int>("Category")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int")
+                        .HasDefaultValue(2)
+                        .HasColumnName("category");
+
                     b.Property<string>("Ci")
                         .HasColumnType("nvarchar(max)")
                         .HasColumnName("ci");

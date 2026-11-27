@@ -8,7 +8,8 @@ public record RecyclerResponse(
     string? Ci, 
     string Name, 
     string? Alias,
-    Gender Gender
+    Gender Gender,
+    RecyclerCategory Category
 );
 
 
@@ -21,7 +22,8 @@ public static class RecyclerMapper
             recycler.Ci,
             recycler.Name,
             recycler.Alias,
-            recycler.Gender
+            recycler.Gender,
+            recycler.Category
         );
     }
 }

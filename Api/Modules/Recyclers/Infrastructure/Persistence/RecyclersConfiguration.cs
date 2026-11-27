@@ -13,5 +13,9 @@ public class RecyclersConfiguration : IEntityTypeConfiguration<Recycler>
         builder.Property(r => r.Name).IsRequired().HasMaxLength(100);
         builder.Property(r => r.Alias).HasMaxLength(100);
         builder.Property(r => r.Gender).IsRequired();
+        builder.Property(r => r.Category)
+            .IsRequired()
+            .HasDefaultValue(RecyclerCategory.Normal)
+            .HasSentinel((RecyclerCategory)0);
     }
 }
