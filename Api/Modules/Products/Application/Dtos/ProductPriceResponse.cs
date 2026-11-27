@@ -5,9 +5,9 @@ namespace Api.Modules.Products.Application.Dtos;
 
 public record ProductPriceResponse(
     Guid Id,
-    decimal? Low,
-    decimal? Normal,
-    decimal? High,
+    decimal? PriceLow,
+    decimal PriceNormal,
+    decimal? PriceHigh,
     UnitMeasureResponse? UnitMeasure
 );
 
@@ -19,9 +19,9 @@ public static class ProductPriceMapper
     )
         => new(
             price.Id,
-            price.Low,
-            price.Normal,
-            price.High,
+            price.PriceLow,
+            price.PriceNormal,
+            price.PriceHigh,
             unitMeasure
         );
 }

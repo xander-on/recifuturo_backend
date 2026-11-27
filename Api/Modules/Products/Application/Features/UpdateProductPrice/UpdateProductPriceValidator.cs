@@ -17,9 +17,9 @@ public class UpdateProductPriceValidator : AbstractValidator<UpdateProductPriceC
             RuleFor(x => x.Price!)
                 .Must(p =>
                     p.UnitMeasureId.HasValue ||
-                    p.Low.HasValue ||
-                    p.Normal.HasValue ||
-                    p.High.HasValue
+                    p.PriceLow.HasValue ||
+                    p.PriceNormal.HasValue ||
+                    p.PriceHigh.HasValue
                 )
                 .WithMessage("Debe enviar al menos un campo a actualizar.");
 
@@ -27,17 +27,17 @@ public class UpdateProductPriceValidator : AbstractValidator<UpdateProductPriceC
                 .Must(id => id is null || id != Guid.Empty)
                 .WithMessage("La unidad de medida no puede estar vacía.");
 
-            RuleFor(x => x.Price!.Low)
-                .Must(value => value is null or >= 0)
-                .WithMessage("Low no puede ser negativo.");
+            RuleFor(x => x.Price!.PriceLow)
+                .Must(value => value is null or > 0)
+                .WithMessage("priceLow debe ser mayor a 0.");
 
-            RuleFor(x => x.Price!.Normal)
-                .Must(value => value is null or >= 0)
-                .WithMessage("Normal no puede ser negativo.");
+            RuleFor(x => x.Price!.PriceNormal)
+                .Must(value => value is null or > 0)
+                .WithMessage("priceNormal debe ser mayor a 0.");
 
-            RuleFor(x => x.Price!.High)
-                .Must(value => value is null or >= 0)
-                .WithMessage("High no puede ser negativo.");
+            RuleFor(x => x.Price!.PriceHigh)
+                .Must(value => value is null or > 0)
+                .WithMessage("priceHigh debe ser mayor a 0.");
         });
     }
 }

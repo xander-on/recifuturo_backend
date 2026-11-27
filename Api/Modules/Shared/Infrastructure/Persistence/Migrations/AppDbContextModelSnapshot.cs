@@ -81,11 +81,6 @@ namespace Api.Infrastructure.Persistence.Migrations
                         .HasColumnType("datetime2")
                         .HasColumnName("created_at");
 
-                    b.Property<decimal?>("High")
-                        .HasPrecision(18, 4)
-                        .HasColumnType("decimal(18,4)")
-                        .HasColumnName("high");
-
                     b.Property<bool>("IsActive")
                         .HasColumnType("bit")
                         .HasColumnName("is_active");
@@ -94,15 +89,20 @@ namespace Api.Infrastructure.Persistence.Migrations
                         .HasColumnType("bit")
                         .HasColumnName("is_deleted");
 
-                    b.Property<decimal?>("Low")
+                    b.Property<decimal?>("PriceHigh")
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)")
-                        .HasColumnName("low");
+                        .HasColumnName("price_high");
 
-                    b.Property<decimal?>("Normal")
+                    b.Property<decimal?>("PriceLow")
                         .HasPrecision(18, 4)
                         .HasColumnType("decimal(18,4)")
-                        .HasColumnName("normal");
+                        .HasColumnName("price_low");
+
+                    b.Property<decimal>("PriceNormal")
+                        .HasPrecision(18, 4)
+                        .HasColumnType("decimal(18,4)")
+                        .HasColumnName("price_normal");
 
                     b.Property<Guid>("UnitMeasureId")
                         .HasColumnType("uniqueidentifier")

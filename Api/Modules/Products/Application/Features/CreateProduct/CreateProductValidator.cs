@@ -18,13 +18,17 @@ public class CreateProductValidator : AbstractValidator<CreateProductCommand>
             RuleFor(x => x.Product.Price!.UnitMeasureId)
                 .NotEmpty().WithMessage("La unidad de medida es requerida");
 
-            RuleFor(x => x.Product.Price!)
-                .Must(p =>
-                    p.Low.HasValue ||
-                    p.Normal.HasValue ||
-                    p.High.HasValue
-                )
-                .WithMessage("Debe enviar al menos un valor");
+            RuleFor(x => x.Product.Price.PriceNormal)
+                .Must(v => v > 0)
+                .WithMessage("El precio normal es requerido y debe ser mayor a 0.");
+
+            RuleFor(x => x.Product.Price!.PriceLow)
+                .Must(v => v is null or > 0)
+                .WithMessage("priceLow debe ser mayor a 0.");
+
+            RuleFor(x => x.Product.Price!.PriceHigh)
+                .Must(v => v is null or > 0)
+                .WithMessage("priceHigh debe ser mayor a 0.");
         });
     }
 }

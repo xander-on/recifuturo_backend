@@ -8,10 +8,11 @@ public record CreateProductRequest(
 );
 
 public record CreateProductPriceRequest(
-    decimal? Low,
-    decimal? Normal,
-    decimal? High,
+    decimal? PriceLow,
+    decimal PriceNormal,
+    decimal? PriceHigh,
     Guid UnitMeasureId
 );
 
-public record CreateProductCommand(CreateProductRequest Product) : IRequest<Guid>;
+public record CreateProductCommand(CreateProductRequest Product)
+    : IRequest<Guid>;

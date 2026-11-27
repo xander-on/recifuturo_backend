@@ -6,61 +6,66 @@ public class ProductPrice : Base
 {
     public Guid UnitMeasureId { get; private set; }
 
-    public decimal? Low { get; private set; }
-    public decimal? Normal { get; private set; }
-    public decimal? High { get; private set; }
+    public decimal? PriceLow { get; private set; }
+    public decimal PriceNormal { get; private set; }
+    public decimal? PriceHigh { get; private set; }
 
     private ProductPrice() { }
 
     private ProductPrice(
         Guid unitMeasureId,
-        decimal? low,
-        decimal? normal,
-        decimal? high
+        decimal? priceLow,
+        decimal priceNormal,
+        decimal? priceHigh
     )
     {
-        Id = Guid.NewGuid();
+        Id            = Guid.NewGuid();
         UnitMeasureId = unitMeasureId;
-        Low = low;
-        Normal = normal;
-        High = high;
+        PriceLow      = priceLow;
+        PriceNormal   = priceNormal;
+        PriceHigh     = priceHigh;
     }
 
     public static ProductPrice Create(
         Guid unitMeasureId,
-        decimal? low,
-        decimal? normal,
-        decimal? high
+        decimal? priceLow,
+        decimal priceNormal,
+        decimal? priceHigh
     )
     {
-        Validate(low, "Low");
-        Validate(normal, "Normal");
-        Validate(high, "High");
-        return new ProductPrice(unitMeasureId, low, normal, high);
+        Validate(priceLow, "priceLow");
+        Validate(priceNormal, "priceNormal");
+        Validate(priceHigh, "priceHigh");
+        return new ProductPrice(
+            unitMeasureId,
+            priceLow,
+            priceNormal,
+            priceHigh
+        );
     }
 
     public void Update(
         Guid? unitMeasureId,
-        decimal? low,
-        decimal? normal,
-        decimal? high
+        decimal? priceLow,
+        decimal? priceNormal,
+        decimal? priceHigh
     )
     {
-        if (low.HasValue) Validate(low, "Low");
-        if (normal.HasValue) Validate(normal, "Normal");
-        if (high.HasValue) Validate(high, "High");
+        if (priceLow.HasValue) Validate(priceLow, "priceLow");
+        if (priceNormal.HasValue) Validate(priceNormal, "priceNormal");
+        if (priceHigh.HasValue) Validate(priceHigh, "priceHigh");
 
         if (unitMeasureId.HasValue && unitMeasureId.Value != Guid.Empty)
             UnitMeasureId = unitMeasureId.Value;
 
-        if (low.HasValue) Low = low;
-        if (normal.HasValue) Normal = normal;
-        if (high.HasValue) High = high;
+        if (priceLow.HasValue)    PriceLow = priceLow;
+        if (priceNormal.HasValue) PriceNormal = priceNormal.Value;
+        if (priceHigh.HasValue)   PriceHigh = priceHigh;
     }
 
     private static void Validate(decimal? value, string name)
     {
-        if (value.HasValue && value < 0)
-            throw new ArgumentException($"{name} no puede ser negativo");
+        if (value.HasValue && value <= 0)
+            throw new ArgumentException($"{name} debe ser mayor a 0");
     }
 }

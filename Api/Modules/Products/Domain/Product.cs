@@ -43,14 +43,14 @@ public class Product : Base
 
     public void UpdatePrice(
         Guid? unitMeasureId,
-        decimal? low,
-        decimal? normal,
-        decimal? high
+        decimal? priceLow,
+        decimal? priceNormal,
+        decimal? priceHigh
     )
     {
         if (Price is null || Price.IsDeleted)
             throw new KeyNotFoundException("Precio no encontrado en el producto.");
 
-        Price.Update(unitMeasureId, low, normal, high);
+        Price.Update(unitMeasureId, priceLow, priceNormal, priceHigh);
     }
 }

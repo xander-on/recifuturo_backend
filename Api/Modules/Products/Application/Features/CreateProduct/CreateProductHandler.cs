@@ -27,9 +27,9 @@ public class CreateProductHandler(
 
         var price = ProductPrice.Create(
             request.Price.UnitMeasureId,
-            request.Price.Low,
-            request.Price.Normal,
-            request.Price.High
+            request.Price.PriceLow,
+            request.Price.PriceNormal,
+            request.Price.PriceHigh
         );
         context.ProductPrices.Add(price);
 
