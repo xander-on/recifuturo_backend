@@ -18,7 +18,7 @@ public static class UpdateProductEndpoint
             id,
             request.Name,
             request.IsActive,
-            request.Price
+            request.Prices
         );
 
         // var command = new UpdateProductCommand(id, request);

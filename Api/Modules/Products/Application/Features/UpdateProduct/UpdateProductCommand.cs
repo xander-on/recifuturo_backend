@@ -13,12 +13,12 @@ public record UpdatePriceRequest(
 public record UpdateProductRequest(
     string? Name, 
     bool? IsActive,
-    UpdatePriceRequest? Price
+    UpdatePriceRequest? Prices
 );
 
 public record UpdateProductCommand(
     Guid Id, 
     string? Name,
     bool? IsActive,
-    UpdatePriceRequest? Price
+    UpdatePriceRequest? Prices
 ): IRequest<Guid>;

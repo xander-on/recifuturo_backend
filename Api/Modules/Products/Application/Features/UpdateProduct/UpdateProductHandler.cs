@@ -15,7 +15,7 @@ public class UpdateProductHandler(IProductRepository repository)
         var productId     = command.Id;
         var productName   = command.Name?.Trim().ToUpper();
         var productActive = command.IsActive;
-        var productPrice  = command.Price;
+        var productPrices  = command.Prices;
 
         var product = await repository.GetByIdAsync(productId, ct)
             ?? throw new KeyNotFoundException($"Producto con ID {productId} no encontrado.");
@@ -28,12 +28,12 @@ public class UpdateProductHandler(IProductRepository repository)
         }
 
 
-        if (productPrice != null)
+        if (productPrices != null)
             product.UpdatePrice(
-                unitMeasureId : productPrice.UnitMeasureId,
-                priceLow      : productPrice.PriceLow,
-                priceNormal   : productPrice.PriceNormal,
-                priceHigh     : productPrice.PriceHigh
+                unitMeasureId : productPrices.UnitMeasureId,
+                priceLow      : productPrices.PriceLow,
+                priceNormal   : productPrices.PriceNormal,
+                priceHigh     : productPrices.PriceHigh
             );
         
         product.Update(
