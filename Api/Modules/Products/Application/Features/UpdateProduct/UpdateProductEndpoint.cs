@@ -14,8 +14,16 @@ public static class UpdateProductEndpoint
         CancellationToken ct
     )
     {
-        var command = new UpdateProductCommand(id, request);
+        var command = new UpdateProductCommand(
+            id,
+            request.Name,
+            request.IsActive,
+            request.Price
+        );
+
+        // var command = new UpdateProductCommand(id, request);
         var result = await sender.Send(command, ct);
         return Results.Ok(new { id = result });
     }
 }
+

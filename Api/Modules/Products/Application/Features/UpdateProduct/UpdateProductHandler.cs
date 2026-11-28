@@ -13,9 +13,9 @@ public class UpdateProductHandler(IProductRepository repository)
     )
     {
         var productId     = command.Id;
-        var productName   = command.Product.Name?.Trim().ToUpper();
-        var productActive = command.Product.IsActive;
-        var productPrice  = command.Product.Price;
+        var productName   = command.Name?.Trim().ToUpper();
+        var productActive = command.IsActive;
+        var productPrice  = command.Price;
 
         var product = await repository.GetByIdAsync(productId, ct)
             ?? throw new KeyNotFoundException($"Producto con ID {productId} no encontrado.");

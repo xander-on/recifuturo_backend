@@ -18,5 +18,7 @@ public record UpdateProductRequest(
 
 public record UpdateProductCommand(
     Guid Id, 
-    UpdateProductRequest Product
+    string? Name,
+    bool? IsActive,
+    UpdatePriceRequest? Price
 ): IRequest<Guid>;

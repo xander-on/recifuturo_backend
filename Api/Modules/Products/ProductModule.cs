@@ -3,7 +3,6 @@ using Api.Modules.Products.Application.Features.CreateProduct;
 using Api.Modules.Products.Application.Features.DeleteProduct;
 using Api.Modules.Products.Application.Features.GetProducts;
 using Api.Modules.Products.Application.Features.UpdateProduct;
-using Api.Modules.Products.Application.Features.UpdateProductPrice;
 using Api.Modules.Products.Infrastructure.Adapters;
 using Api.Modules.Products.Infrastructure.Repositories;
 
@@ -39,7 +38,6 @@ public static class ProductModule
         group.MapGetProducts();
         group.MapCreateProduct();
         group.MapUpdateProduct();
-        group.MapUpdateProductPrice();
         group.MapDeleteProduct();
 
         return group;

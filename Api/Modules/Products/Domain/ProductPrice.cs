@@ -58,9 +58,9 @@ public class ProductPrice : Base
         if (unitMeasureId.HasValue && unitMeasureId.Value != Guid.Empty)
             UnitMeasureId = unitMeasureId.Value;
 
-        if (priceLow.HasValue)    PriceLow = priceLow;
+        if (priceLow.HasValue)    PriceLow    = priceLow;
         if (priceNormal.HasValue) PriceNormal = priceNormal.Value;
-        if (priceHigh.HasValue)   PriceHigh = priceHigh;
+        if (priceHigh.HasValue)   PriceHigh   = priceHigh;
     }
 
     private static void Validate(decimal? value, string name)
