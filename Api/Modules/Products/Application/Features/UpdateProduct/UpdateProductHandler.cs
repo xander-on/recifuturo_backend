@@ -12,21 +12,36 @@ public class UpdateProductHandler(IProductRepository repository)
         CancellationToken ct
     )
     {
-        var product = await repository.GetByIdAsync(command.Id, ct)
-            ?? throw new KeyNotFoundException(
-                $"Producto con ID {command.Id} no encontrado."
+        var productId     = command.Id;
+        var productName   = command.Product.Name?.Trim().ToUpper();
+        var productActive = command.Product.IsActive;
+        var productPrice  = command.Product.Price;
+
+        var product = await repository.GetByIdAsync(productId, ct)
+            ?? throw new KeyNotFoundException($"Producto con ID {productId} no encontrado.");
+
+
+        if (productName != null)
+        {
+            var existName = await repository.ExistsByNameAsync(productName, command.Id, ct);
+            if(existName) throw new ConflictException($"El producto '{productName}' ya existe.");
+        }
+
+
+        if (productPrice != null)
+            product.UpdatePrice(
+                unitMeasureId : productPrice.UnitMeasureId,
+                priceLow      : productPrice.PriceLow,
+                priceNormal   : productPrice.PriceNormal,
+                priceHigh     : productPrice.PriceHigh
             );
-
-        var cleanName = command.Product.Name?.Trim().ToUpper();
-
-        if (cleanName is not null &&
-            await repository.ExistsByNameAsync(cleanName, command.Id, ct))
-            throw new ConflictException($"El producto '{cleanName}' ya existe.");
-
-        product.Update(command.Product.Name, command.Product.IsActive);
+        
+        product.Update(
+            productName, 
+            productActive
+        );
 
         var updatedProduct = await repository.UpdateAsync(product, ct);
-
         return updatedProduct.Id;
     }
 }

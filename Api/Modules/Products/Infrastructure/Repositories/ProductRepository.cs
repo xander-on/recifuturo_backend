@@ -35,7 +35,7 @@ public class ProductRepository(AppDbContext context)
     {
         IQueryable<Product> query = Query()
             .AsNoTracking()
-            .OrderBy(p => p.CreatedAt);
+            .OrderByDescending(p => p.CreatedAt);
 
         if(id.HasValue)
             query = query.Where(p => p.Id == id.Value);

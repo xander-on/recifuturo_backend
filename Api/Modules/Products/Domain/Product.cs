@@ -51,6 +51,11 @@ public class Product : Base
         if (Price is null || Price.IsDeleted)
             throw new KeyNotFoundException("Precio no encontrado en el producto.");
 
-        Price.Update(unitMeasureId, priceLow, priceNormal, priceHigh);
+        Price.Update(
+            unitMeasureId, 
+            priceLow, 
+            priceNormal, 
+            priceHigh
+        );
     }
 }
