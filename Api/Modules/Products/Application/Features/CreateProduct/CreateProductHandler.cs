@@ -18,6 +18,8 @@ public class CreateProductHandler(
     )
     {
         var request = command.Product;
+        var prices = command.Product.Prices;
+
         var cleanName = request.Name.Trim().ToUpper();
 
         if (await repository.ExistsByNameAsync(cleanName, Guid.Empty, ct))
@@ -26,10 +28,10 @@ public class CreateProductHandler(
         await using var transaction = await context.Database.BeginTransactionAsync(ct);
 
         var price = ProductPrice.Create(
-            request.Price.UnitMeasureId,
-            request.Price.PriceLow,
-            request.Price.PriceNormal,
-            request.Price.PriceHigh
+            prices.UnitMeasureId,
+            prices.PriceNormal,
+            prices.PriceLow,
+            prices.PriceHigh
         );
         context.ProductPrices.Add(price);
 

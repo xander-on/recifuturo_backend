@@ -28,8 +28,8 @@ public class ProductPrice : Base
 
     public static ProductPrice Create(
         Guid unitMeasureId,
-        decimal? priceLow,
         decimal priceNormal,
+        decimal? priceLow,
         decimal? priceHigh
     )
     {
