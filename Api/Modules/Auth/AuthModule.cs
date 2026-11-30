@@ -1,4 +1,5 @@
 using System.Text;
+using Api.Modules.Auth.Application.Features.CreateUser;
 using Api.Modules.Auth.Application.Features.LoginUser;
 using Api.Modules.Auth.Domain;
 using Api.Modules.Shared.Infrastructure.Persistence;
@@ -73,6 +74,7 @@ public static class AuthModule
             .WithTags("Auth");
 
         group.MapLoginUser();
+        group.MapCreateUser().RequireAuthorization("IsAdmin");
 
         return group;
     }
