@@ -4,7 +4,7 @@ namespace Api.Modules.Products.Application.Features.GetProducts;
 
 public static class GetProductsEndpoint
 {
-    public static void MapGetProducts(this IEndpointRouteBuilder endpoints)
+    public static RouteHandlerBuilder MapGetProducts(this IEndpointRouteBuilder endpoints)
         => endpoints.MapGet("/", GetProducts);
 
     private static async Task<IResult> GetProducts(

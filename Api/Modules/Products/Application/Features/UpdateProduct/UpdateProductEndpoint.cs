@@ -4,7 +4,7 @@ namespace Api.Modules.Products.Application.Features.UpdateProduct;
 
 public static class UpdateProductEndpoint
 {
-    public static void MapUpdateProduct(this IEndpointRouteBuilder endpoints)
+    public static RouteHandlerBuilder MapUpdateProduct(this IEndpointRouteBuilder endpoints)
         => endpoints.MapPatch("/{id}", UpdateProduct);
 
     private static async Task<IResult> UpdateProduct(

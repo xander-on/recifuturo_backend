@@ -4,7 +4,7 @@ namespace Api.Modules.Products.Application.Features.DeleteProduct;
 
 public static class DeleteProductEndpoint
 {
-    public static void MapDeleteProduct(this IEndpointRouteBuilder endpoints)
+    public static RouteHandlerBuilder MapDeleteProduct(this IEndpointRouteBuilder endpoints)
         => endpoints.MapDelete("/{id}", DeleteProduct);
 
     private static async Task<IResult> DeleteProduct(

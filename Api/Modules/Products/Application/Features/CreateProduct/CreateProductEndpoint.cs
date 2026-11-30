@@ -4,7 +4,7 @@ namespace Api.Modules.Products.Application.Features.CreateProduct;
 
 public static class CreateProductEndpoint
 {
-    public static void MapCreateProduct(this IEndpointRouteBuilder endpoints)
+    public static RouteHandlerBuilder MapCreateProduct(this IEndpointRouteBuilder endpoints)
         => endpoints.MapPost("/", CreateProduct)
             .WithName("CreateProduct");
 

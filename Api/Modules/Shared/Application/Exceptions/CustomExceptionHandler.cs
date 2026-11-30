@@ -23,22 +23,32 @@ public class CustomExceptionHandler : IExceptionHandler
             ValidationException v => (
                 StatusCodes.Status400BadRequest,
                 "One or more validation errors occurred.",
-                v.Errors.Select(e => e.ErrorMessage).ToArray()),
+                v.Errors.Select(e => e.ErrorMessage).ToArray()
+            ),
 
             BadRequestException e => (
                 StatusCodes.Status400BadRequest,
                 "Bad Request",
-                new[] { e.Message }),
+                new[] { e.Message }
+            ),
 
             ConflictException e => (
                 StatusCodes.Status409Conflict,
                 "Conflict",
-                new[] { e.Message }),
+                new[] { e.Message }
+            ),
 
             KeyNotFoundException e => (
                 StatusCodes.Status404NotFound,
                 "Not Found",
-                new[] { e.Message }),
+                new[] { e.Message }
+            ),
+
+            UnauthorizedAccessException e => (
+                StatusCodes.Status401Unauthorized,
+                "Unauthorized",
+                new[] {e.Message}
+            ),
 
             _ => (0, string.Empty, Array.Empty<string>())
         };

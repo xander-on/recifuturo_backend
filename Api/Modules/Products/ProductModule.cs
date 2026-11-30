@@ -35,10 +35,10 @@ public static class ProductModule
             .MapGroup("api/v1/products")
             .WithTags("Products");
 
-        group.MapGetProducts();
-        group.MapCreateProduct();
-        group.MapUpdateProduct();
-        group.MapDeleteProduct();
+        group.MapGetProducts().RequireAuthorization("ViewersOnly","UsersOnly");
+        group.MapCreateProduct().RequireAuthorization("UsersOnly");
+        group.MapUpdateProduct().RequireAuthorization("UsersOnly");
+        group.MapDeleteProduct().RequireAuthorization("UsersOnly");
 
         return group;
     }
