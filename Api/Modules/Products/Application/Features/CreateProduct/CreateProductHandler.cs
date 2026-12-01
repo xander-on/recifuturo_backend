@@ -1,6 +1,7 @@
 using Api.Modules.Products.Application.Contracts;
 using Api.Modules.Products.Domain;
 using Api.Modules.Shared.Application.Exceptions;
+using Api.Modules.Shared.Application.Helpers;
 using Api.Modules.Shared.Infrastructure.Persistence;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -35,7 +36,9 @@ public class CreateProductHandler(
         );
         context.ProductPrices.Add(price);
 
-        var product = Product.Create(request.Name);
+        ConsoleHelper.Print(cleanName);
+
+        var product = Product.Create(cleanName);
         product.AddPrice(price);
         context.Products.Add(product);
 

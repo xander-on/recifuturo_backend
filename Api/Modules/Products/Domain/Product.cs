@@ -16,7 +16,11 @@ public class Product : Base
         Name = name;
     }
 
-    public static Product Create(string name) => new(Guid.NewGuid(), name);
+    public static Product Create(string name) 
+        => new(
+            Guid.NewGuid(), 
+            name.ToUpper()
+        );
 
     public void AddPrice(ProductPrice price)
     {
