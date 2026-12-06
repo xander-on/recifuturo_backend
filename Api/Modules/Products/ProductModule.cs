@@ -35,7 +35,7 @@ public static class ProductModule
             .MapGroup("api/v1/products")
             .WithTags("Products");
 
-        group.MapGetProducts().RequireAuthorization("CanView");
+        group.MapGetProducts().RequireAuthorization("CanRead");
         group.MapCreateProduct().RequireAuthorization("CanWrite");
         group.MapUpdateProduct().RequireAuthorization("CanWrite");
         group.MapDeleteProduct().RequireAuthorization("CanWrite");
